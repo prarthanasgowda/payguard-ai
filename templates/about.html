@@ -1,0 +1,101 @@
+{% extends "layout.html" %}
+
+{% block title %}About | PayGuard AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">About PayGuard AI</h1>
+  <p class="page-subtitle">Product thinking, multi-agent architecture, and engineering design principles.</p>
+</div>
+
+<!-- Central Product Story -->
+<div class="card" style="margin-bottom: 28px; border-left: 4px solid var(--primary);">
+  <h2 style="font-size: 1.3rem; color: #fff; margin-bottom: 12px;">📖 Product Progression & Philosophy</h2>
+  <p style="font-size: 1rem; color: #e2e8f0; font-style: italic; margin-bottom: 16px;">
+    “I did not start with an AI model. I started with a real user problem.”
+  </p>
+
+  <div style="background: #0d172a; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); font-size: 0.92rem; color: var(--text-muted); line-height: 1.8;">
+    Payment failures create user friction & panic ("Payment failed", "Transaction declined")
+    <br>&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+    Users and support agents need understandable explanations beyond raw bank error codes
+    <br>&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+    Historical transaction context & network latency provide rich predictive signals
+    <br>&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+    Machine Learning estimates the quantitative probability of retry recovery
+    <br>&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+    Explainable AI (positive/negative factors) makes model predictions transparent
+    <br>&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+    A multi-agent decision flow combines failure analysis, context, ML predictions, and confidence layers
+    <br>&nbsp;&nbsp;&nbsp;&nbsp;↓<br>
+    The system delivers an actionable Next-Best-Action decision (RETRY_NOW, WAIT_AND_RETRY, TRY_ANOTHER_METHOD)
+  </div>
+</div>
+
+<!-- Agent Decision Flow Diagram -->
+<div class="card" style="margin-bottom: 28px;">
+  <h2 style="font-size: 1.2rem; color: #fff; margin-bottom: 16px;">🧩 Multi-Agent Investigation Architecture</h2>
+  
+  <div style="background: #0d172a; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); color: #e2e8f0; font-family: monospace; font-size: 0.85rem; line-height: 1.6; overflow-x: auto;">
+                    PAYMENT FAILURE INPUT
+                              ↓
+                     INPUT VALIDATION GATE
+                              ↓
+                    PAYMENT INVESTIGATION AGENT
+                              ↓
+              ┌───────────────┴───────────────┐
+              ↓                               ↓
+       FAILURE ANALYSIS MODULE        CONTEXT ANALYZER
+              ↓                               ↓
+              └───────────────┬───────────────┘
+                              ↓
+                   ML RETRY PREDICTION MODEL
+                              ↓
+                     UNCERTAINTY & CONFIDENCE
+                              ↓
+                      EXPLANATION ENGINE
+                              ↓
+                     RECOMMENDATION ENGINE
+                              ↓
+                  HUMAN-FRIENDLY FINTECH RESULT
+  </div>
+</div>
+
+<!-- Modular Component Breakdown -->
+<div class="grid grid-cols-2" style="margin-bottom: 28px;">
+  <div class="card">
+    <h3 style="color: var(--primary); font-size: 1rem; margin-bottom: 8px;">1. Failure Analysis Module</h3>
+    <p style="font-size: 0.88rem; color: var(--text-muted);">
+      Categorizes root causes into TEMPORARY, USER_ACTION_REQUIRED, PERSISTENT, or UNKNOWN taxonomy groups with human-readable explanations.
+    </p>
+  </div>
+  <div class="card">
+    <h3 style="color: var(--primary); font-size: 1rem; margin-bottom: 8px;">2. Context Analyzer</h3>
+    <p style="font-size: 0.88rem; color: var(--text-muted);">
+      Evaluates historical success rates, retry fatigue, velocity spikes, and network latency thresholds.
+    </p>
+  </div>
+  <div class="card">
+    <h3 style="color: var(--primary); font-size: 1rem; margin-bottom: 8px;">3. ML Retry Prediction Model</h3>
+    <p style="font-size: 0.88rem; color: var(--text-muted);">
+      Random Forest classification model trained on 25,000 synthetic payment records to estimate probabilistic retry recovery.
+    </p>
+  </div>
+  <div class="card">
+    <h3 style="color: var(--primary); font-size: 1rem; margin-bottom: 8px;">4. Next-Best-Action Engine</h3>
+    <p style="font-size: 0.88rem; color: var(--text-muted);">
+      Derives actionable decisions (RETRY_NOW, WAIT_AND_RETRY, CHECK_PAYMENT_DETAILS, TRY_ANOTHER_METHOD) with explicit rationale.
+    </p>
+  </div>
+</div>
+
+<!-- Responsible AI Notice -->
+<div class="card" style="border-left: 4px solid var(--warning);">
+  <h3 style="font-size: 1rem; color: #fff; margin-bottom: 8px;">⚠️ Responsible AI & Prototype Limitations</h3>
+  <ul style="color: var(--text-muted); font-size: 0.85rem; padding-left: 20px; line-height: 1.6;">
+    <li>All dataset transactions and metrics are generated from realistic synthetic probabilistic distributions.</li>
+    <li>Predictions represent statistical estimates, not payment authorization guarantees.</li>
+    <li>Production deployment requires integration with live payment gateway webhooks and continuous model drift monitoring.</li>
+  </ul>
+</div>
+{% endblock %}

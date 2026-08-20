@@ -1,0 +1,149 @@
+{% extends "layout.html" %}
+
+{% block title %}Investigation Result | PayGuard AI{% endblock %}
+
+{% block content %}
+<div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end;">
+  <div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">
+      Investigation ID: <code style="color: var(--primary);">{{ result.investigation_id }}</code>
+    </div>
+    <h1 class="page-title" style="margin-top: 4px;">Payment Failure Investigation Result</h1>
+  </div>
+  <a href="/analyze" class="btn btn-outline">← Investigate Another Payment</a>
+</div>
+
+<!-- Top Section: Failure Root Cause Summary -->
+<div class="card" style="margin-bottom: 24px; border-left: 4px solid var(--danger);">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+    <div>
+      <span class="badge badge-danger">Status: {{ result.failure_status }}</span>
+      <span class="badge badge-warning" style="margin-left: 8px;">Taxonomy: {{ result.failure_category }}</span>
+      <h2 style="font-size: 1.5rem; color: #fff; margin-time: 8px; margin-top: 8px;">
+        Root Cause: {{ result.root_cause }}
+      </h2>
+    </div>
+    <div style="text-align: right; color: var(--text-muted); font-size: 0.85rem;">
+      Amount: <strong style="color: #fff; font-size: 1.1rem;">₹{{ "%.2f"|format(result.transaction.amount) }}</strong><br>
+      Method: <span class="badge badge-info">{{ result.transaction.payment_method }}</span>
+    </div>
+  </div>
+
+  <p style="font-size: 1rem; color: #e2e8f0; background: #0d172a; padding: 16px; border-radius: 8px; border: 1px solid var(--border-color);">
+    💬 <strong>Human-Friendly Explanation:</strong> {{ result.human_explanation }}
+  </p>
+</div>
+
+<!-- Main Grid: Retry Intelligence Card + What Should I Do? -->
+<div class="grid grid-cols-2" style="margin-bottom: 24px;">
+
+  <!-- Retry Intelligence Card (Visually Prominent) -->
+  <div class="card" style="background: linear-gradient(135deg, #152238 0%, #1e293b 100%); border: 1px solid var(--primary);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+      <h3 style="font-size: 1.1rem; color: #fff;">Retry Intelligence</h3>
+      <span class="badge badge-info">Confidence: {{ result.confidence_level }}</span>
+    </div>
+
+    <div style="text-align: center; padding: 20px 0; border-bottom: 1px solid var(--border-color); margin-bottom: 16px;">
+      <div style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600;">
+        Estimated Retry Success Probability
+      </div>
+      <div style="font-size: 3.2rem; font-weight: 800; color: {% if result.retry_probability >= 0.70 %}var(--success){% elif result.retry_probability >= 0.40 %}var(--warning){% else %}var(--danger){% endif %}; margin: 6px 0;">
+        {{ result.retry_probability_percentage }}%
+      </div>
+      <div style="font-size: 0.82rem; color: var(--text-muted);">
+        Model Decision: <strong>{{ result.prediction_label }}</strong>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600;">
+        Recommendation:
+      </div>
+      <div style="background: #0d172a; padding: 14px; border-radius: 8px; border-left: 4px solid {% if result.recommendation.color == 'success' %}var(--success){% elif result.recommendation.color == 'danger' %}var(--danger){% else %}var(--warning){% endif %};">
+        <div style="font-weight: 700; font-size: 1rem; color: #fff;">{{ result.recommendation.title }}</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">{{ result.recommendation.reasoning }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- "What Should I Do?" Section -->
+  <div class="card">
+    <h3 style="font-size: 1.1rem; color: #fff; margin-bottom: 16px;">💡 What Should I Do Next?</h3>
+
+    <div style="margin-bottom: 16px;">
+      <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Recommended Primary Action:</div>
+      <div style="font-size: 1.05rem; font-weight: 700; color: var(--primary); margin-top: 4px;">
+        👉 {{ result.recommendation.action_label }}
+      </div>
+    </div>
+
+    <div style="margin-bottom: 16px;">
+      <div style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Why?</div>
+      <p style="font-size: 0.88rem; color: #cbd5e1; margin-top: 4px; line-height: 1.5;">
+        {{ result.recommendation.reasoning }}
+      </p>
+    </div>
+
+    <div style="background: #0d172a; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border-color);">
+      <div style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">Alternative / Fallback Step:</div>
+      <div style="font-size: 0.85rem; color: #e2e8f0; margin-top: 2px;">
+        {{ result.recommendation.alternative_action }}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Explainability Panel -->
+<div class="card">
+  <h3 style="font-size: 1.1rem; color: #fff; margin-bottom: 16px;">🔍 What Influenced This Decision? (Explainable AI)</h3>
+
+  <div style="background: #0d172a; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between;">
+    <span style="font-size: 0.9rem; color: var(--text-muted);">Most Influential Signal:</span>
+    <strong style="color: var(--primary); font-size: 1rem;">{{ result.most_influential_signal }}</strong>
+  </div>
+
+  <div class="grid grid-cols-2">
+    <!-- Positive Factors -->
+    <div style="background: rgba(16, 185, 129, 0.05); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 8px; padding: 16px;">
+      <h4 style="color: var(--success); font-size: 0.95rem; margin-bottom: 10px;">
+        + Positive Contributing Factors (Increasing Success)
+      </h4>
+      {% if result.positive_factors %}
+      <ul style="list-style: none; padding: 0;">
+        {% for f in result.positive_factors %}
+        <li style="font-size: 0.85rem; color: #e2e8f0; margin-bottom: 8px; padding-left: 16px; position: relative;">
+          <span style="position: absolute; left: 0; color: var(--success); font-weight: bold;">+</span> {{ f }}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p style="font-size: 0.85rem; color: var(--text-dim);">No significant positive factors identified.</p>
+      {% endif %}
+    </div>
+
+    <!-- Negative Factors -->
+    <div style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 8px; padding: 16px;">
+      <h4 style="color: var(--danger); font-size: 0.95rem; margin-bottom: 10px;">
+        − Negative Contributing Factors (Reducing Success)
+      </h4>
+      {% if result.negative_factors %}
+      <ul style="list-style: none; padding: 0;">
+        {% for f in result.negative_factors %}
+        <li style="font-size: 0.85rem; color: #e2e8f0; margin-bottom: 8px; padding-left: 16px; position: relative;">
+          <span style="position: absolute; left: 0; color: var(--danger); font-weight: bold;">−</span> {{ f }}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p style="font-size: 0.85rem; color: var(--text-dim);">No significant negative factors identified.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div style="margin-top: 16px; font-size: 0.78rem; color: var(--text-dim); text-align: center;">
+    🛡️ {{ result.confidence_explanation }}
+  </div>
+</div>
+{% endblock %}

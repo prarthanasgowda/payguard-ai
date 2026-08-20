@@ -1,0 +1,110 @@
+{% extends "layout.html" %}
+
+{% block title %}Dashboard | PayGuard AI{% endblock %}
+
+{% block content %}
+<div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end;">
+  <div>
+    <h1 class="page-title">Payment Failure Intelligence Dashboard</h1>
+    <p class="page-subtitle">Understand why payments failed and predict optimal retry outcomes in real-time.</p>
+  </div>
+  <a href="/analyze" class="btn btn-primary">+ Investigate New Payment</a>
+</div>
+
+<!-- Stats Grid -->
+<div class="grid grid-cols-4" style="margin-bottom: 32px;">
+  <div class="card stat-card">
+    <div class="stat-label">Total Investigations</div>
+    <div class="stat-value">{{ stats.total_investigations }}</div>
+    <div class="stat-desc">Synthetic records evaluated</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-label">Retry Success Rate</div>
+    <div class="stat-value" style="color: var(--success);">{{ stats.retry_success_rate }}%</div>
+    <div class="stat-desc">Historical retry recovery</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-label">Temporary Failures</div>
+    <div class="stat-value" style="color: var(--warning);">{{ stats.temporary_failures }}</div>
+    <div class="stat-desc">Transient bank/network issues</div>
+  </div>
+  <div class="card stat-card">
+    <div class="stat-label">Persistent Declines</div>
+    <div class="stat-value" style="color: var(--danger);">{{ stats.persistent_failures }}</div>
+    <div class="stat-desc">Account balance or limit limits</div>
+  </div>
+</div>
+
+<!-- Interactive Demo Center -->
+<div class="card" style="margin-bottom: 32px;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <div>
+      <h2 style="font-size: 1.2rem; color: #fff;">Interactive Demo Center</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted);">Run real scenarios through the actual AI agent investigation pipeline.</p>
+    </div>
+    <span class="badge badge-info">5 Scenarios Available</span>
+  </div>
+
+  <div class="grid grid-cols-2">
+    {% for sc in scenarios %}
+    <div style="background: #0d172a; border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <h3 style="font-size: 1rem; color: #fff; margin-bottom: 4px;">{{ sc.title }}</h3>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px;">{{ sc.description }}</p>
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+        <span class="badge badge-warning" style="font-size: 0.7rem;">{{ sc.expected_outcome }}</span>
+        <button class="btn btn-outline btn-demo" data-scenario-id="{{ sc.id }}" style="padding: 6px 12px; font-size: 0.82rem;">
+          Load & Run Scenario →
+        </button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Recent Activity Table -->
+<div class="card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <h2 style="font-size: 1.2rem; color: #fff;">Recent Investigations</h2>
+    <a href="/history" style="font-size: 0.85rem;">View Full History →</a>
+  </div>
+
+  {% if recent %}
+  <div class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Investigation ID</th>
+          <th>Amount</th>
+          <th>Method</th>
+          <th>Root Cause</th>
+          <th>Retry Probability</th>
+          <th>Recommendation</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in recent %}
+        <tr>
+          <td><code style="color: var(--primary);">{{ r.investigation_id }}</code></td>
+          <td>₹{{ "%.2f"|format(r.amount) }}</td>
+          <td><span class="badge badge-info">{{ r.payment_method }}</span></td>
+          <td>{{ r.failure_reason }}</td>
+          <td>
+            <strong style="color: {% if r.retry_probability >= 0.70 %}var(--success){% elif r.retry_probability >= 0.40 %}var(--warning){% else %}var(--danger){% endif %};">
+              {{ r.retry_probability_percentage }}%
+            </strong>
+          </td>
+          <td><span class="badge badge-{{ r.recommendation_code|lower }}">{{ r.recommendation_title }}</span></td>
+          <td><a href="/result/{{ r.investigation_id }}" class="btn btn-outline" style="padding: 4px 10px; font-size: 0.8rem;">View Result</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p style="color: var(--text-muted); font-size: 0.9rem;">No payment investigations recorded yet. Click <strong>Investigate New Payment</strong> above to start.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,165 @@
+{
+  "total_samples": 25000,
+  "train_samples": 20000,
+  "test_samples": 5000,
+  "positive_class_ratio": 0.492,
+  "selected_model": "Random Forest",
+  "feature_names": [
+    "payment_method",
+    "merchant_category",
+    "device_type",
+    "location_category",
+    "failure_category",
+    "failure_reason",
+    "gateway_status",
+    "amount",
+    "transaction_hour",
+    "day_of_week",
+    "transaction_frequency",
+    "time_since_previous_transaction",
+    "previous_success_count",
+    "previous_failure_count",
+    "previous_retry_count",
+    "historical_success_rate",
+    "network_latency",
+    "gateway_response_time",
+    "transaction_velocity",
+    "recent_transaction_count",
+    "unusual_transaction_indicator"
+  ],
+  "feature_importances": [
+    {
+      "feature": "failure_category_TEMPORARY",
+      "importance": 0.27403
+    },
+    {
+      "feature": "failure_category_PERSISTENT",
+      "importance": 0.10154
+    },
+    {
+      "feature": "failure_category_USER_ACTION_REQUIRED",
+      "importance": 0.07516
+    },
+    {
+      "feature": "failure_reason_GATEWAY_LATENCY_EXCEEDED",
+      "importance": 0.0657
+    },
+    {
+      "feature": "failure_reason_BANK_SERVER_BUSY",
+      "importance": 0.05631
+    },
+    {
+      "feature": "gateway_response_time",
+      "importance": 0.04314
+    },
+    {
+      "feature": "network_latency",
+      "importance": 0.04308
+    },
+    {
+      "feature": "previous_retry_count",
+      "importance": 0.02367
+    },
+    {
+      "feature": "time_since_previous_transaction",
+      "importance": 0.02116
+    },
+    {
+      "feature": "amount",
+      "importance": 0.02074
+    },
+    {
+      "feature": "gateway_status_TIMEOUT",
+      "importance": 0.01997
+    },
+    {
+      "feature": "historical_success_rate",
+      "importance": 0.01977
+    },
+    {
+      "feature": "transaction_frequency",
+      "importance": 0.01902
+    },
+    {
+      "feature": "failure_reason_TRANSACTION_LIMIT_EXCEEDED",
+      "importance": 0.01661
+    },
+    {
+      "feature": "previous_success_count",
+      "importance": 0.01633
+    },
+    {
+      "feature": "transaction_hour",
+      "importance": 0.01513
+    },
+    {
+      "feature": "failure_reason_INSUFFICIENT_FUNDS",
+      "importance": 0.01337
+    },
+    {
+      "feature": "failure_reason_UNSUPPORTED_CARD_TYPE",
+      "importance": 0.01237
+    },
+    {
+      "feature": "failure_reason_INCORRECT_PIN_OR_OTP",
+      "importance": 0.01063
+    },
+    {
+      "feature": "failure_reason_EXPIRED_CARD_OR_METHOD",
+      "importance": 0.01054
+    }
+  ],
+  "model_comparison": {
+    "Logistic Regression": {
+      "accuracy": 0.8056,
+      "precision": 0.8283,
+      "recall": 0.763,
+      "f1_score": 0.7943,
+      "roc_auc": 0.8622,
+      "confusion_matrix": [
+        [
+          2151,
+          389
+        ],
+        [
+          583,
+          1877
+        ]
+      ]
+    },
+    "Random Forest": {
+      "accuracy": 0.8064,
+      "precision": 0.8286,
+      "recall": 0.7646,
+      "f1_score": 0.7953,
+      "roc_auc": 0.8624,
+      "confusion_matrix": [
+        [
+          2151,
+          389
+        ],
+        [
+          579,
+          1881
+        ]
+      ]
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.8034,
+      "precision": 0.8316,
+      "recall": 0.7528,
+      "f1_score": 0.7903,
+      "roc_auc": 0.8617,
+      "confusion_matrix": [
+        [
+          2165,
+          375
+        ],
+        [
+          608,
+          1852
+        ]
+      ]
+    }
+  }
+}

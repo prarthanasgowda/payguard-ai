@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block title %}Investigation History | PayGuard AI{% endblock %}
+
+{% block content %}
+<div class="page-header" style="display: flex; justify-content: space-between; align-items: flex-end;">
+  <div>
+    <h1 class="page-title">Investigation History Log</h1>
+    <p class="page-subtitle">Complete record of synthetic payment failure investigations and decisions.</p>
+  </div>
+  <a href="/analyze" class="btn btn-primary">+ New Investigation</a>
+</div>
+
+<div class="card">
+  {% if items %}
+  <div class="table-container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Investigation ID</th>
+          <th>Timestamp</th>
+          <th>Amount</th>
+          <th>Payment Method</th>
+          <th>Failure Reason</th>
+          <th>Category</th>
+          <th>Retry Prob.</th>
+          <th>Confidence</th>
+          <th>Recommendation</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td><code style="color: var(--primary);">{{ item.investigation_id }}</code></td>
+          <td style="font-size: 0.8rem; color: var(--text-muted);">{{ item.timestamp[:19].replace('T', ' ') }}</td>
+          <td>₹{{ "%.2f"|format(item.amount) }}</td>
+          <td><span class="badge badge-info">{{ item.payment_method }}</span></td>
+          <td>{{ item.failure_reason }}</td>
+          <td><span class="badge badge-warning" style="font-size: 0.72rem;">{{ item.failure_category }}</span></td>
+          <td>
+            <strong style="color: {% if item.retry_probability >= 0.70 %}var(--success){% elif item.retry_probability >= 0.40 %}var(--warning){% else %}var(--danger){% endif %};">
+              {{ item.retry_probability_percentage }}%
+            </strong>
+          </td>
+          <td><span class="badge badge-info" style="font-size: 0.72rem;">{{ item.confidence_level }}</span></td>
+          <td><span class="badge badge-{{ item.recommendation_code|lower }}">{{ item.recommendation_title }}</span></td>
+          <td>
+            <a href="/result/{{ item.investigation_id }}" class="btn btn-outline" style="padding: 4px 10px; font-size: 0.78rem;">
+              View Result
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div style="text-align: center; padding: 40px 0;">
+    <p style="color: var(--text-muted); font-size: 1rem;">No investigation logs found in database.</p>
+    <a href="/analyze" class="btn btn-primary" style="margin-top: 16px;">Run Your First Investigation</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

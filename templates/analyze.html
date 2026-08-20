@@ -1,0 +1,150 @@
+{% extends "layout.html" %}
+
+{% block title %}Investigate Payment | PayGuard AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Investigate Payment Failure</h1>
+  <p class="page-subtitle">Submit failed transaction details to run multi-agent root cause analysis and retry estimation.</p>
+</div>
+
+<div class="grid grid-cols-2">
+
+  <!-- Left: Form -->
+  <div class="card">
+    <h2 style="font-size: 1.1rem; color: #fff; margin-bottom: 20px;">Transaction & Context Form</h2>
+
+    <form id="investigateForm">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="form-group">
+          <label class="form-label" for="amount">Amount (INR)</label>
+          <input type="number" step="0.01" id="amount" class="form-control" value="1250.00" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="payment_method">Payment Method</label>
+          <select id="payment_method" class="form-control">
+            <option value="UPI">UPI</option>
+            <option value="CARD">Credit / Debit Card</option>
+            <option value="NETBANKING">Net Banking</option>
+            <option value="WALLET">Wallet</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="form-group">
+          <label class="form-label" for="merchant_category">Merchant Category</label>
+          <select id="merchant_category" class="form-control">
+            <option value="ECOMMERCE">E-Commerce</option>
+            <option value="FOOD_DELIVERY">Food Delivery</option>
+            <option value="RIDE_HAILING">Ride Hailing</option>
+            <option value="TRAVEL">Travel</option>
+            <option value="UTILITIES">Utilities</option>
+            <option value="SUBSCRIPTION">Subscription</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="failure_reason">Failure Reason / Code</label>
+          <select id="failure_reason" class="form-control">
+            <option value="NETWORK_TIMEOUT">NETWORK_TIMEOUT (Temporary)</option>
+            <option value="BANK_SERVER_BUSY">BANK_SERVER_BUSY (Temporary)</option>
+            <option value="INCORRECT_PIN_OR_OTP">INCORRECT_PIN_OR_OTP (User Action)</option>
+            <option value="EXPIRED_CARD_OR_METHOD">EXPIRED_CARD_OR_METHOD (User Action)</option>
+            <option value="INSUFFICIENT_FUNDS">INSUFFICIENT_FUNDS (Persistent)</option>
+            <option value="TRANSACTION_LIMIT_EXCEEDED">TRANSACTION_LIMIT_EXCEEDED (Persistent)</option>
+            <option value="UNSPECIFIED_BANK_DECLINE">UNSPECIFIED_BANK_DECLINE (Unknown)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="form-group">
+          <label class="form-label" for="device_type">Device Type</label>
+          <select id="device_type" class="form-control">
+            <option value="MOBILE_ANDROID">Mobile (Android)</option>
+            <option value="MOBILE_IOS">Mobile (iOS)</option>
+            <option value="DESKTOP_CHROME">Desktop (Chrome)</option>
+            <option value="DESKTOP_SAFARI">Desktop (Safari)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="location_category">Location Category</label>
+          <select id="location_category" class="form-control">
+            <option value="DOMESTIC_TIER1">Domestic Tier-1 City</option>
+            <option value="DOMESTIC_TIER2">Domestic Tier-2 City</option>
+            <option value="INTERNATIONAL">International</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div class="form-group">
+          <label class="form-label" for="network_latency">Network Latency (ms)</label>
+          <input type="number" id="network_latency" class="form-control" value="2450" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="previous_retry_count">Prior Retries for this Tx</label>
+          <input type="number" id="previous_retry_count" class="form-control" value="0" min="0" max="10">
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+        <div class="form-group">
+          <label class="form-label" for="previous_success_count">Past Successes</label>
+          <input type="number" id="previous_success_count" class="form-control" value="12" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="previous_failure_count">Past Failures</label>
+          <input type="number" id="previous_failure_count" class="form-control" value="1" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="historical_success_rate">Hist. Success Rate</label>
+          <input type="number" step="0.01" id="historical_success_rate" class="form-control" value="0.92" min="0" max="1">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="transaction_velocity">Hourly Transaction Velocity (tx/hr)</label>
+        <input type="number" step="0.1" id="transaction_velocity" class="form-control" value="1.2" min="0">
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px; padding: 14px;">
+        ⚡ Investigate Payment Failure
+      </button>
+    </form>
+  </div>
+
+  <!-- Right: Demo Center Quick Selection -->
+  <div>
+    <div class="card" style="margin-bottom: 24px;">
+      <h2 style="font-size: 1.1rem; color: #fff; margin-bottom: 12px;">Pre-fill Demo Scenarios</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+        Click any scenario below to pre-populate the transaction form with realistic test vector data.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        {% for sc in scenarios %}
+        <div style="background: #0d172a; border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-weight: 600; font-size: 0.9rem; color: #fff;">{{ sc.title }}</div>
+            <div style="font-size: 0.78rem; color: var(--text-muted);">{{ sc.description }}</div>
+          </div>
+          <button class="btn btn-outline btn-demo" data-scenario-id="{{ sc.id }}" style="padding: 4px 10px; font-size: 0.78rem; white-space: nowrap;">
+            Load Scenario
+          </button>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size: 0.95rem; color: #fff; margin-bottom: 8px;">🛡️ Responsible AI & Privacy Notice</h3>
+      <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5;">
+        PayGuard AI processes non-sensitive operational failure signals (error codes, latency, historical frequencies).
+        No real credit card numbers, CVVs, passwords, or personal identity credentials are stored or requested.
+      </p>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

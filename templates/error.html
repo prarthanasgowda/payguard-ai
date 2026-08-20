@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+
+{% block title %}Error | PayGuard AI{% endblock %}
+
+{% block content %}
+<div class="card" style="text-align: center; padding: 60px 20px; max-width: 600px; margin: 40px auto;">
+  <div style="font-size: 3rem; margin-bottom: 16px;">🛡️</div>
+  <h1 style="font-size: 1.6rem; color: #fff; margin-bottom: 12px;">System Notice</h1>
+  <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 24px;">
+    {{ message or "An unexpected issue occurred while processing your request." }}
+  </p>
+  <a href="/" class="btn btn-primary">Return to Dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}PayGuard AI - Payment Failure Intelligence{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- Disclaimer Banner -->
+  <div class="synthetic-banner">
+    ⚠️ Prototype using synthetic transaction data. Built for Razorpay AI Builder Internship.
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="brand-icon">PG</div>
+      <div>
+        <a href="/" class="brand-text">PayGuard AI</a>
+        <span class="brand-sub">Payment Failure Intelligence</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="/" class="{% if request.path == '/' %}active{% endif %}">Dashboard</a></li>
+      <li><a href="/analyze" class="{% if request.path == '/analyze' %}active{% endif %}">Investigate</a></li>
+      <li><a href="/history" class="{% if request.path == '/history' %}active{% endif %}">History</a></li>
+      <li><a href="/model" class="{% if request.path == '/model' %}active{% endif %}">Model Insights</a></li>
+      <li><a href="/about" class="{% if request.path == '/about' %}active{% endif %}">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Multi-step Loader Modal Overlay -->
+  <div class="loader-overlay" id="loaderOverlay">
+    <div class="loader-card">
+      <div class="spinner"></div>
+      <div class="loader-step" id="loaderStepText">Analyzing payment context...</div>
+      <div class="loader-sub" id="loaderSubText">Validating payload and device signals</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    PayGuard AI Prototype &copy; 2026 | Razorpay AI Builder Internship Submission
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
